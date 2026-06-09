@@ -1,0 +1,657 @@
+/* RESET & DASAR */
+* { box-sizing: border-box; }
+body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f5f7;
+    display: flex; justify-content: center;
+}
+.dashboard-wrapper {
+    width: 100%; max-width: 1200px;
+    background-color: #ffffff;
+    min-height: 100vh;
+    border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb;
+    display: flex; flex-direction: column;
+}
+
+/* HEADER */
+.device-header { 
+    background-color: #ffffff; 
+    padding: 24px 24px 0 24px; 
+    position: relative; /* Tambahkan ini sebagai patokan */
+}
+.header-main-row {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-start; 
+    margin-bottom: 24px; 
+    gap: 16px;
+}
+.device-identity { 
+    display: flex; 
+    gap: 24px; 
+    flex-wrap: wrap; 
+    flex: 1; 
+    min-width: 250px; 
+    padding-right: 120px; /* Tambahkan ruang kosong di kanan untuk tombol Add Tag */
+}
+
+.cube-icon-box {
+    width: 96px; height: 96px;
+    border: 1px solid #f0f0f0; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+}
+.title-status-block {
+    display: flex; flex-direction: column; justify-content: flex-start;
+}
+.title-container {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+}
+.title-container h1 {
+    font-size: 28px; margin: 0; font-weight: 700; color: #1f2937; line-height: 1;
+}
+.status-indicator {
+    display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6b7280;
+}
+.status-dot {
+    width: 8px; height: 8px; background-color: #9ca3af; border-radius: 50%;
+}
+.metadata-links {
+    display: flex; gap: 8px 20px; flex-wrap: wrap; margin-top: 8px; margin-bottom: 16px;
+}
+.meta-link {
+    font-size: 14px; color: #3b82f6; text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+}
+.btn-add-tag {
+    background-color: #f3f4f6; 
+    border: 1px solid #e5e7eb; 
+    padding: 6px 12px;
+    border-radius: 4px; 
+    font-size: 14px; 
+    font-weight: 500; 
+    cursor: pointer; 
+    color: #374151;
+    display: flex; 
+    align-items: center; 
+    
+    /* PENGATURAN POSISI MUTLAK (DIJAMIN DI POJOK KANAN ATAS) */
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 10;
+}
+
+/* ACTION ROW (Info, Notif, Tools, dll) */
+.header-action-row {
+    display: flex; justify-content: flex-start; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.action-icon-group {
+    display: flex; gap: 4px; background: #ffffff; border: 1px solid #f0f0f0;
+    padding: 4px 8px; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); flex-wrap: wrap;
+}
+.action-icon-group button {
+    background: transparent; border: none; color: #10b981; cursor: pointer;
+    padding: 6px; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+}
+.action-icon-group button:hover { background-color: #f3f4f6; }
+.btn-edit {
+    background: #ffffff; border: 1px solid #f0f0f0; padding: 8px 16px; border-radius: 4px;
+    font-size: 14px; color: #1f2937; cursor: pointer; display: flex; align-items: center;
+    font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.btn-edit svg { color: #10b981; }
+
+/* TABS */
+.tabs-row {
+    display: flex; padding: 0; background-color: #f3f4f6;
+    overflow-x: auto; margin-top: 24px; border-radius: 0;
+}
+.tab-item, .tab-item-icon {
+    padding: 12px 24px; font-size: 14px; color: #6b7280; cursor: pointer;
+    position: relative; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+}
+.tab-item.active {
+    background: #ffffff; color: #111827; border: 1px solid #e5e7eb; border-radius: 2px;
+    margin: 4px; padding: 8px 20px; font-weight: 500;
+}
+.dot-orange { width: 6px; height: 6px; background-color: #f59e0b; border-radius: 50%; margin-left: 6px; display: inline-block;}
+.dot-blue { width: 6px; height: 6px; background-color: #3b82f6; border-radius: 50%; margin-left: 6px; display: inline-block;}
+.dot-orange-small { width: 4px; height: 4px; background-color: #f59e0b; position: absolute; top: 8px; right: 8px; border-radius: 50%;}
+
+/* GRID DASHBOARD */
+.dashboard-grid {
+    background-color: #f8f9fa; padding: 24px; flex-grow: 1;
+    display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; gap: 16px;
+}
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
+.span-4-row-2 { grid-column: span 4; grid-row: span 2; }
+
+/* KARTU */
+.card {
+    background: #ffffff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02); display: flex; flex-direction: column;
+}
+.card h2 { font-size: 14px; font-weight: 500; color: #374151; margin: 0 0 16px 0; }
+
+/* GAUGES */
+.gauge-container { position: relative; width: 100%; max-width: 140px; margin: 0 auto; aspect-ratio: 1; }
+.gauge-svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+.gauge-bg { fill: none; stroke: #f3f4f6; stroke-width: 12; }
+.gauge-progress { fill: none; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1s ease-out; }
+.color-moisture { stroke: #facc15; }
+.color-temp { stroke: #e5e7eb; }
+.color-ph { stroke: #111827; }
+.gauge-value {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 28px; font-weight: 400; color: #374151;
+}
+.gauge-value .unit { font-size: 14px; color: #6b7280; margin-left: 2px; }
+
+/* CHART & SWITCH */
+.chart-container { flex-grow: 1; display: flex; align-items: center; justify-content: center; min-height: 180px; }
+.no-data-placeholder { color: #9ca3af; font-size: 13px; }
+canvas { display: none; }
+
+.toggle-control { position: relative; display: inline-block; width: 44px; height: 24px; }
+.toggle-control input { opacity: 0; width: 0; height: 0; }
+.control-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #6b7280; border-radius: 24px; transition: .3s; }
+.control-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: .3s; }
+input:checked + .control-slider { background-color: #16a34a; }
+input:checked + .control-slider:before { transform: translateX(20px); }
+
+/* FOOTER */
+.dashboard-footer {
+    display: flex; justify-content: space-between; padding: 24px;
+    background-color: #ffffff; color: #6b7280; font-size: 12px; border-top: 1px solid #e5e7eb;
+}
+.footer-right a { color: #3b82f6; text-decoration: none; margin-left: 16px; }
+
+/* ================= TOOLTIP UNTUK AUTH TOKEN ================= */
+.tooltip-container { position: relative; cursor: pointer; }
+.tooltip-container .tooltiptext {
+    visibility: hidden; width: max-content; background-color: #0a0a0a; color: #ffffff;
+    border-radius: 4px; padding: 8px 12px; position: absolute; z-index: 10; bottom: 140%;
+    left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.2s; font-size: 13px; font-weight: 500;
+    box-shadow: 0px 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.tooltip-container .tooltiptext::after {
+    content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px;
+    border-width: 5px; border-style: solid; border-color: #0a0a0a transparent transparent transparent;
+}
+.tooltip-container:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+/* ================= TOAST NOTIFICATION (COPIED) ================= */
+.toast-notification {
+    position: fixed; top: 30px; left: 50%; background-color: #ffffff; color: #4b5563;
+    padding: 16px 24px; border-radius: 4px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: flex; align-items: center; gap: 12px; font-size: 15px; z-index: 9999;
+    opacity: 0; visibility: hidden; transform: translate(-50%, -20px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+.toast-notification.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* ================= DASHBOARD EDIT MODE ================= */
+
+/* Saat mode edit aktif, tampilkan garis putus-putus dan kursor tangan */
+.dashboard-grid.edit-mode .card {
+    border: 2px dashed #3b82f6 !important;
+    cursor: grab;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-grid.edit-mode .card:active {
+    cursor: grabbing;
+}
+
+/* Efek saat kartu sedang diseret (Drag & Drop) */
+.card.dragging {
+    opacity: 0.4;
+    transform: scale(0.95);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Efek pada kartu lain yang dilewati saat menyeret */
+.card.drag-over {
+    border-color: #10b981 !important;
+    background-color: #f0fdf4;
+}
+
+/* Kotak tombol pengatur ukuran (+ / -) yang muncul di pojok kartu */
+.card-edit-controls {
+    display: none; /* Sembunyikan secara bawaan */
+    position: absolute;
+    top: -15px;
+    right: 10px;
+    background: #ffffff;
+    border: 1px solid #3b82f6;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* Hanya tampilkan tombol pengatur ukuran saat mode edit aktif */
+.dashboard-grid.edit-mode .card-edit-controls {
+    display: flex;
+}
+
+.card-edit-controls button {
+    background: transparent;
+    border: none;
+    padding: 4px 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #1f2937;
+    cursor: pointer;
+}
+
+.card-edit-controls button:hover {
+    background-color: #eff6ff;
+    color: #3b82f6;
+}
+
+.card-edit-controls button:first-child {
+    border-right: 1px solid #e5e7eb;
+}
+
+/* ================= TOOLTIP UPGRADE PLAN (WARNA & KURSOR PRESISI) ================= */
+
+/* Wrapper utama agar tooltip mengikuti elemen induknya */
+.upgrade-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Kursor dilarang khusus untuk tab yang dikunci, TETAPI hover tetap bekerja */
+.locked-tab {
+    cursor: not-allowed;
+}
+
+/* Titik oranye kecil di pojok ikon Download */
+.indicator-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    background-color: #f59e0b;
+    border-radius: 50%;
+    border: 1px solid #fff;
+}
+
+/* Desain Kotak Hitam Tooltip */
+.upgrade-tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 100%; 
+    margin-bottom: 10px; /* Jarak dari tab ke kotak hitam */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #0a0a0a;
+    color: #ffffff;
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    width: max-content;
+    max-width: 200px;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    line-height: 1.4;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    
+    /* Mengembalikan kursor menjadi panah normal saat berada di dalam kotak hitam */
+    cursor: default; 
+}
+
+/* Jembatan transparan: Mencegah kotak hilang saat mouse bergerak dari tab ke arah kotak hitam */
+.upgrade-tooltip::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 15px; /* Menutupi celah kosong di bawah kotak */
+    background: transparent;
+}
+
+/* Segitiga panah ke bawah (Tail) */
+.upgrade-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: #0a0a0a transparent transparent transparent;
+}
+
+/* Memunculkan tooltip saat elemen di-hover */
+.upgrade-wrapper:hover .upgrade-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Desain Tombol "UPGRADE" Bergradien persis seperti gambar Anda */
+.btn-upgrade {
+    background: linear-gradient(90deg, #df5b5b 0%, #f4a539 100%); /* Warna Merah-Pink ke Oranye-Kuning */
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    
+    /* MEMAKSA kursor menjadi tangan (pointer) saat tombol ini disorot */
+    cursor: pointer !important; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    align-self: flex-end; 
+    text-transform: uppercase;
+}
+
+.btn-upgrade svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-upgrade:hover {
+    filter: brightness(1.1);
+}
+
+/* ================= DESAIN MODAL PLAN (100% MATCH) ================= */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.5); z-index: 10000;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; visibility: hidden; transition: opacity 0.3s;
+}
+.modal-overlay.show { opacity: 1; visibility: visible; }
+
+.modal-content {
+    background: #ffffff; width: 95%; max-width: 1200px; max-height: 90vh;
+    border-radius: 8px; position: relative; overflow-y: auto; padding: 40px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); font-family: sans-serif;
+}
+.modal-close {
+    position: absolute; top: 16px; right: 16px; background: transparent;
+    border: 1px solid #e5e7eb; border-radius: 4px; width: 32px; height: 32px;
+    font-size: 14px; cursor: pointer; color: #374151; display: flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { background: #f3f4f6; }
+
+.modal-header h2 { font-size: 24px; margin: 0 0 4px 0; color: #111827; font-weight: 700; }
+.modal-header p { font-size: 14px; color: #6b7280; margin: 0 0 32px 0; }
+
+.plans-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.plans-table th { font-weight: normal; padding-bottom: 24px; vertical-align: top; width: 16%; }
+.plans-table th.col-features { width: 36%; vertical-align: bottom; }
+.plans-table td { padding: 16px 12px 16px 0; border-bottom: 1px solid #f3f4f6; vertical-align: top; color: #374151; }
+.plans-table td:not(:first-child) { padding-left: 12px; }
+
+.plan-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.plan-subtitle { font-size: 10px; font-weight: 700; color: #6b7280; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+.plan-price { font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 16px; }
+.plan-price span { font-size: 13px; font-weight: 400; color: #6b7280; }
+.plan-summary { font-size: 13px; font-weight: 500; color: #111827; padding-top: 16px; border-top: 1px solid #f3f4f6; margin-top: 8px; }
+
+.feature-title { font-weight: 600; color: #111827; display: block; margin-bottom: 4px; }
+.feature-desc { color: #6b7280; display: block; line-height: 1.5; font-size: 12.5px; }
+
+/* Toggle Bulanan / Tahunan */
+.billing-toggle { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+.billing-toggle .active { color: #111827; }
+.billing-toggle .inactive { color: #9ca3af; }
+.save-badge { background: #dcfce7; color: #16a34a; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.toggle-switch-sm { position: relative; width: 36px; height: 20px; display: inline-block; margin: 0; }
+.toggle-switch-sm input { opacity: 0; width: 0; height: 0; }
+.slider-sm { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #d1d5db; border-radius: 20px; transition: .3s; }
+.slider-sm:before { position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .3s; }
+
+.device-select { padding: 4px 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px; color: #374151; background: #fff; margin-bottom: 8px; width: 80px;}
+.current-plan-link { color: #6b7280; text-decoration: underline; font-size: 13px; }
+
+/* Tombol Upgrade Bottom */
+.btn-upgrade-now { 
+    width: 90%; padding: 10px; border: none; border-radius: 4px; color: #fff; 
+    font-weight: 800; font-size: 14px; font-style: italic; cursor: pointer; 
+    display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px;
+}
+.btn-green-grad { background: linear-gradient(90deg, #10b981, #0284c7); }
+.btn-orange-grad { background: linear-gradient(90deg, #ef4444, #f59e0b); }
+.btn-upgrade-now:hover { filter: brightness(1.1); }
+
+/* ================= CUSTOM DROPDOWN (PRODUCTION PLAN) ================= */
+/* Container Utama Dropdown */
+.custom-dropdown {
+    position: relative;
+    display: inline-block;
+    width: 120px; /* Sesuaikan lebar dengan layout modal */
+    font-family: sans-serif;
+}
+
+/* Tampilan Kotak Utama Dropdown */
+.dropdown-selected {
+    padding: 8px 12px;
+    border: 1px solid #10b981; /* Warna hijau sesuai gambar */
+    border-radius: 6px;
+    background-color: #fff;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    color: #374151;
+}
+
+/* Tampilan List Angka (Tersembunyi secara Default) */
+.dropdown-list {
+    display: none; /* <--- Ini menyembunyikan list di awal */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 0;
+    margin: 4px 0 0 0;
+    list-style: none;
+    z-index: 9999; /* Memastikan list berada di atas elemen modal lain */
+    max-height: 240px; /* Batasi tinggi jika item terlalu panjang */
+    overflow-y: auto; /* Memunculkan scrollbar jika melewati max-height */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* =======================================================
+   KUNCI UTAMA: Ketika JS menambahkan class 'open', 
+   maka ganti display menjadi block agar LIST MUNCUL
+   ======================================================= */
+.custom-dropdown.open .dropdown-list {
+    display: block;
+}
+
+/* Style untuk Setiap Baris Angka di Dalam List */
+.dropdown-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    color: #4b5563;
+    transition: background-color 0.2s ease;
+}
+
+/* Efek Hover Saat Kursor Berada di Atas Angka */
+.dropdown-item:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+/* Style Saat Angka Tersebut Sedang Aktif Terpilih */
+.dropdown-item.active {
+    background-color: #e0f2fe; /* Biru muda / abu sesuai selera */
+    color: #0369a1;
+    font-weight: bold;
+}
+
+/* Efek Animasi Rotasi Panah Saat Dropdown Terbuka */
+.custom-dropdown.open .arrow-icon {
+    transform: rotate(180deg);
+    transition: transform 0.2s ease;
+}
+
+/* ====================================================
+   KUNCI UTAMA GERAKAN SAKELAR (BERDASARKAN HTML KAMU)
+   ==================================================== */
+
+/* 1. Wadah luar kapsul sakelar */
+.toggle-switch-sm {
+    position: relative;
+    display: inline-block;
+    width: 40px;  /* Lebar kapsul sakelar kecilmu */
+    height: 20px; /* Tinggi kapsul sakelar kecilmu */
+    vertical-align: middle;
+    margin: 0 8px;
+}
+
+/* Sembunyikan checkbox asli agar tidak kelihatan */
+.toggle-switch-sm input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* 2. Batang kapsul abu-abu (Background) */
+.toggle-switch-sm .slider-sm {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1; /* Abu-abu terang saat bulanan */
+    transition: 0.3s ease;
+    border-radius: 20px;
+}
+
+/* 3. Bulatan putih di dalam kapsul */
+.toggle-switch-sm .slider-sm::before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s ease; /* Membuat efek meluncur mulus */
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* ====================================================
+   Pemicu Otomatis Saat Di-klik (Checked)
+   ==================================================== */
+
+/* Mengubah warna background sakelar saat posisi YEARLY */
+.toggle-switch-sm input:checked + .slider-sm {
+    background-color: #94a3b8; /* Kamu bisa ganti #10b981 jika ingin warna hijau */
+}
+
+/* MENDORONG bulatan putih ke kanan sejauh 20px */
+.toggle-switch-sm input:checked + .slider-sm::before {
+    transform: translateX(20px); 
+}
+
+/* =======================================================
+   KUNCI UTAMA: Ketika JS menambahkan class 'open', 
+   maka ganti display menjadi block agar LIST MUNCUL
+   ======================================================= */
+.custom-dropdown.open .dropdown-list {
+    display: block;
+}
+
+/* Style untuk Setiap Baris Angka di Dalam List */
+.dropdown-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    color: #4b5563;
+    transition: background-color 0.2s ease;
+}
+
+/* Efek Hover Saat Kursor Berada di Atas Angka */
+.dropdown-item:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+/* Style Saat Angka Tersebut Sedang Aktif Terpilih */
+.dropdown-item.active {
+    background-color: #e0f2fe; /* Biru muda / abu sesuai selera */
+    color: #0369a1;
+    font-weight: bold;
+}
+
+/* Efek Animasi Rotasi Panah Saat Dropdown Terbuka */
+.custom-dropdown.open .arrow-icon {
+    transform: rotate(180deg);
+    transition: transform 0.2s ease;
+}
+
+/* Selektor kustom saat mode tahunan diaktifkan oleh JS */
+.toggle-container.yearly-active .slider {
+    transform: translateX(24px); /* Sesuaikan jarak geser lingkaran sakelar kamu */
+    background-color: #10b981; /* Warna hijau saat aktif tahunan */
+}
+
+/* Item di dalam daftar */
+.dropdown-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #374151;
+    font-size: 14px;
+    transition: background 0.1s;
+}
+
+/* Saat item disorot mouse */
+.dropdown-item:hover {
+    background: #f3f4f6;
+}
+
+/* Penanda item yang sedang dipilih */
+.dropdown-item.active {
+    background: #f3f4f6; /* Warna latar sedikit gelap seperti di gambar */
+    font-weight: bold;
+    color: #111827;
+}
+
+
+/* ================= MEDIA QUERIES ================= */
+@media screen and (max-width: 1024px) {
+    .dashboard-grid { grid-template-columns: repeat(4, 1fr); }
+    .span-2 { grid-column: span 2; }
+    .span-4-row-2 { grid-column: span 4; grid-row: auto; } 
+    .span-3 { grid-column: span 4; } 
+    .switch-card { grid-column: span 2; } 
+}
+@media screen and (max-width: 768px) {
+    .dashboard-wrapper { border-left: none; border-right: none; }
+    .device-header { padding: 16px 16px 0 16px; }
+    .header-main-row { flex-direction: column; }
+    .device-identity { flex-direction: column; align-items: flex-start; }
+    .metadata-links { flex-direction: column; gap: 10px; }
+    .header-action-row { flex-direction: column; align-items: flex-start; }
+    .cube-icon-box { width: 48px; height: 48px; }
+    .dashboard-grid { grid-template-columns: 1fr; padding: 16px; gap: 12px; }
+    .span-2, .span-3, .span-4-row-2, .switch-card { grid-column: span 1 !important; grid-row: auto !important; }
+    .gauge-container { max-width: 110px; }
+}
+

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamagri Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+    <header class="device-header">
+        <div class="header-main-row">
+            <div class="device-identity">
+                <div class="cube-icon-box">
+                    <svg viewBox="0 0 24 24" width="48" height="48" stroke="#10b981" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                
+                <div class="title-status-block">
+                    <div class="title-container">
+                        <h1>Gamagri</h1>
+                        <div class="status-indicator">
+                            <span class="status-dot" id="statusDot"></span>
+                            <span id="statusText">Inactive</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metadata-links">
+                        <a href="#" class="meta-link tooltip-container" onclick="copyAuthToken(event)">
+                           <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+        <path d="M18.9 7a8 8 0 0 1 1.1 5v1a6 6 0 0 0 .8 3"></path>
+        <path d="M8 11a4 4 0 0 1 8 0v1a10 10 0 0 0 2 6"></path>
+        <path d="M12 11v2a14 14 0 0 0 2.5 8"></path>
+        <path d="M8 15a18 18 0 0 0 1.8 6"></path>
+        <path d="M4.9 19a22 22 0 0 1 -.9 -7v-1a8 8 0 0 1 12 -6.95"></path>
+    </svg>
+  Auth Token:<span style="font-size: 0.65em; letter-spacing: 1px;">■■■■</span> - HrZK
+
+    <span class="tooltiptext" id="tokenTooltip"></span>
+                            <span class="tooltiptext" id="tokenTooltip">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                    <polyline points="9 14 11 16 15 11"></polyline>
+                                </svg>
+                                <span id="tooltipTextContent">Click to copy</span>
+                            </span>
+                        </a>
+                        <a href="#" class="meta-link">
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> 
+                            Gamagri
+                        </a>
+                        <a href="#" class="meta-link">
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path></svg> 
+                            My organization - 3611XR
+                        </a>
+                    </div>
+                    
+<div class="header-action-row">
+    <div class="action-icon-group">
+        <button title="Info">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8" stroke-width="3"></line>
+            </svg>
+        </button>
+        
+        <button title="Notification">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+        </button>
+        
+        <button title="Tools">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                <path d="M9.3 6.3a1 1 0 0 1 0 1.4l-1.6 1.6a1 1 0 0 1-1.4 0l-3.77-3.77a6 6 0 0 0 7.94 7.94l6.91 6.91a2.12 2.12 0 0 0 3-3l-6.91-6.91a6 6 0 0 0-7.94-7.94l3.76 3.76z"></path>
+            </svg>
+        </button>
+        
+        <div class="upgrade-wrapper action-btn-wrapper">
+            <button title="Download" style="position: relative;">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span class="indicator-dot"></span>
+            </button>
+            <div class="upgrade-tooltip">
+                <span>Upgrade your plan to download reports.</span>
+                <button class="btn-upgrade"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.929 2.5a.5.5 0 0 0-.858 0L9.423 5.127l-5.694.949a.5.5 0 0 0-.256.848l4.414 4.414-2.828 8.485a.5.5 0 0 0 .636.636l8.485-2.828 4.414 4.414a.5.5 0 0 0 .848-.256l.949-5.694 2.627-2.648a.5.5 0 0 0 0-.858l-9.088-9.089zM15 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> UPGRADE</button>
+            </div>
+        </div>
+        
+        <button title="More">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="1.5"></circle>
+                <circle cx="12" cy="12" r="1.5"></circle>
+                <circle cx="19" cy="12" r="1.5"></circle>
+            </svg>
+        </button>
+    </div>
+
+    <button class="btn-edit">
+        <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+            <rect x="3" y="3" width="4" height="4" rx="1"></rect>
+            <rect x="10" y="3" width="4" height="4" rx="1"></rect>
+            <rect x="17" y="3" width="4" height="4" rx="1"></rect>
+            <rect x="3" y="10" width="4" height="4" rx="1"></rect>
+            <rect x="3" y="17" width="4" height="4" rx="1"></rect>
+            <path d="M14.7 13.3a2.5 2.5 0 0 0 3.5-3.5"></path>
+            <path d="M18.2 9.8l3.3-3.3a1.5 1.5 0 0 0-2.1-2.1l-3.3 3.3a2.5 2.5 0 0 0-3.5 3.5l-5.3 5.3a2 2 0 0 0 2.8 2.8l5.3-5.3"></path>
+        </svg>
+        Edit
+    </button>
+         
+        <button class="btn-add-tag">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" style="margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Add Tag
+            </button>
+        </div>
+
+</div>
+
+
+
+        <div class="tabs-row">
+            <div class="tab-item active">Live</div>
+            <div class="tab-item">1h</div>
+            <div class="tab-item">6h</div>
+            <div class="tab-item">1d</div>
+            <div class="tab-item">1w</div>
+            
+            <div class="tab-item locked-tab upgrade-wrapper">
+                1mo <span class="dot-orange"></span>
+                <div class="upgrade-tooltip">
+                    <span>Upgrade to unlock up to 1 month data storage</span>
+                    <button class="btn-upgrade"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.929 2.5a.5.5 0 0 0-.858 0L9.423 5.127l-5.694.949a.5.5 0 0 0-.256.848l4.414 4.414-2.828 8.485a.5.5 0 0 0 .636.636l8.485-2.828 4.414 4.414a.5.5 0 0 0 .848-.256l.949-5.694 2.627-2.648a.5.5 0 0 0 0-.858l-9.088-9.089zM15 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> UPGRADE</button>
+                </div>
+            </div>
+            
+            <div class="tab-item locked-tab upgrade-wrapper">
+                3mo <span class="dot-orange"></span>
+                <div class="upgrade-tooltip">
+                    <span>Upgrade to unlock up to 3 months data storage</span>
+                    <button class="btn-upgrade"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.929 2.5a.5.5 0 0 0-.858 0L9.423 5.127l-5.694.949a.5.5 0 0 0-.256.848l4.414 4.414-2.828 8.485a.5.5 0 0 0 .636.636l8.485-2.828 4.414 4.414a.5.5 0 0 0 .848-.256l.949-5.694 2.627-2.648a.5.5 0 0 0 0-.858l-9.088-9.089zM15 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> UPGRADE</button>
+                </div>
+            </div>
+            
+            <div class="tab-item locked-tab upgrade-wrapper">
+                6mo <span class="dot-orange"></span>
+                <div class="upgrade-tooltip">
+                    <span>Upgrade to unlock up to 6 months data storage</span>
+                    <button class="btn-upgrade"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.929 2.5a.5.5 0 0 0-.858 0L9.423 5.127l-5.694.949a.5.5 0 0 0-.256.848l4.414 4.414-2.828 8.485a.5.5 0 0 0 .636.636l8.485-2.828 4.414 4.414a.5.5 0 0 0 .848-.256l.949-5.694 2.627-2.648a.5.5 0 0 0 0-.858l-9.088-9.089zM15 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> UPGRADE</button>
+                </div>
+            </div>
+            
+            
+       <div class="tab-item locked-tab upgrade-wrapper">
+                1y <span class="dot-blue"></span>
+                <div class="upgrade-tooltip">
+                    <span>Upgrade to unlock up to 1 year data storage</span>
+                    <button class="btn-upgrade"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.929 2.5a.5.5 0 0 0-.858 0L9.423 5.127l-5.694.949a.5.5 0 0 0-.256.848l4.414 4.414-2.828 8.485a.5.5 0 0 0 .636.636l8.485-2.828 4.414 4.414a.5.5 0 0 0 .848-.256l.949-5.694 2.627-2.648a.5.5 0 0 0 0-.858l-9.088-9.089zM15 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> UPGRADE</button>
+                </div>
+            </div>
+            
+            
+            <div class="tab-item-icon locked-tab upgrade-wrapper" style="padding: 10px 16px; display: flex; align-items: center; justify-content: center; position: relative;">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                <span class="dot-orange-small"></span>
+                <div class="upgrade-tooltip">
+                    <span>Upgrade for custom time range selection</span>
+                    <button class="btn-upgrade"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.929 2.5a.5.5 0 0 0-.858 0L9.423 5.127l-5.694.949a.5.5 0 0 0-.256.848l4.414 4.414-2.828 8.485a.5.5 0 0 0 .636.636l8.485-2.828 4.414 4.414a.5.5 0 0 0 .848-.256l.949-5.694 2.627-2.648a.5.5 0 0 0 0-.858l-9.088-9.089zM15 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> UPGRADE</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <div class="card gauge-card span-2">
+            <h2>Kelembapan</h2>
+            <div class="gauge-container">
+                <svg class="gauge-svg" viewBox="0 0 100 100">
+                    <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                    <circle class="gauge-progress color-moisture" id="moistureGauge" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                </svg>
+                <div class="gauge-value"><span id="moistureTxt">0</span><span class="unit">%</span></div>
+            </div>
+        </div>
+
+        <div class="card gauge-card span-2">
+            <h2>Suhu</h2>
+            <div class="gauge-container">
+                <svg class="gauge-svg" viewBox="0 0 100 100">
+                    <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                    <circle class="gauge-progress color-temp" id="tempGauge" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                </svg>
+                <div class="gauge-value"><span id="tempTxt">0</span><span class="unit">°C</span></div>
+            </div>
+        </div>
+
+        <div class="card gauge-card span-2">
+            <h2>pH</h2>
+            <div class="gauge-container">
+                <svg class="gauge-svg" viewBox="0 0 100 100">
+                    <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                    <circle class="gauge-progress color-ph" id="phGauge" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                </svg>
+                <div class="gauge-value" id="phTxt">0.00</div>
+            </div>
+        </div>
+
+        <div class="card chart-card span-4-row-2">
+            <h2>Kelembapan</h2>
+            <div class="chart-container">
+                <div class="no-data-placeholder" id="moistureNoData">No data</div>
+                <canvas id="moistureChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card switch-card span-2">
+            <h2>Switch</h2>
+            <label class="toggle-control">
+                <input type="checkbox" id="switch1">
+                <span class="control-slider"></span>
+            </label>
+        </div>
+
+        <div class="card chart-card span-3">
+            <h2>Suhu</h2>
+            <div class="chart-container">
+                <div class="no-data-placeholder" id="tempNoData">No data</div>
+                <canvas id="tempChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card switch-card span-2">
+            <h2>Switch</h2>
+            <label class="toggle-control">
+                <input type="checkbox" id="switch2">
+                <span class="control-slider"></span>
+            </label>
+        </div>
+
+        <div class="card chart-card span-3">
+            <h2>pH</h2>
+            <div class="chart-container">
+                <div class="no-data-placeholder" id="phNoData">No data</div>
+                <canvas id="phChart"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <footer class="dashboard-footer">
+        <div class="footer-left">Region: SGP1</div>
+        <div class="footer-right">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+    </footer>
+</div>
+
+<div id="toastNotification" class="toast-notification">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="#16a34a">
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-1.25 14.5L6.5 12.25l1.41-1.41l2.84 2.83l6.34-6.34l1.41 1.41Z"></path>
+    </svg>
+    <span>Auth Token copied to clipboard</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+
+<div id="planModal" class="modal-overlay">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closePlanModal()">✕</button>
+        
+        <div class="modal-header">
+            <h2>All Plans</h2>
+            <p>Compare and choose what works best for your project</p>
+        </div>
+        
+        <table class="plans-table">
+<thead>
+    <tr>
+        <th class="col-features">
+            <div class="billing-toggle">
+                <span id="lbl-monthly" class="active">MONTHLY</span>
+                <label class="toggle-switch-sm">
+                    <input type="checkbox" id="billingToggle">
+                    <span class="slider-sm"></span>
+                </label>
+                <span id="lbl-yearly" class="inactive">YEARLY</span>
+                <span class="save-badge">Save 20%</span>
+            </div>
+        </th>
+        <th class="col-plan">
+            <div class="plan-title" style="color: #111827;">Free</div>
+            <div class="plan-subtitle">FOR EXPLORATION</div>
+            <div class="plan-price">$0<span>/month</span></div>
+            <div class="plan-summary">5 Devices and 1 User</div>
+        </th>
+        <th class="col-plan">
+            <div class="plan-title" style="color: #0284c7;">Starter</div>
+            <div class="plan-subtitle">FOR HOBBY AND EARLY PILOTS</div>
+            <div class="plan-price">$<span id="price-starter">29</span><span>/month</span></div>
+            <div class="plan-summary">10 Devices and 1 User</div>
+        </th>
+        <th class="col-plan">
+            <div class="plan-title" style="color: #ea580c;">Prototype</div>
+            <div class="plan-subtitle">FOR PROTOTYPING AND SMALL FLEETS</div>
+            <div class="plan-price">$<span id="price-prototype">99</span><span>/month</span></div>
+            <div class="plan-summary">50 Devices and Users</div>
+        </th>
+        <th class="col-plan">
+            <div class="plan-title" style="color: #c2410c;">Production</div>
+            <div class="plan-subtitle">FOR SCALING DEPLOYMENTS</div>
+            <div class="plan-price">$<span id="price-production">199</span><span>/month</span></div>
+            
+<div class="custom-dropdown" id="productionDropdown">
+    <div class="dropdown-selected" id="dropdownSelected">
+        <span id="selectedValue">100</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+            <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+    </div>
+    
+    <ul class="dropdown-list">
+        <li class="dropdown-item active" data-value="100">100</li>
+        <li class="dropdown-item" data-value="200">200</li>
+        <li class="dropdown-item" data-value="300">300</li>
+        <li class="dropdown-item" data-value="400">400</li>
+        <li class="dropdown-item" data-value="500">500</li>
+        <li class="dropdown-item" data-value="750">750</li>
+        <li class="dropdown-item" data-value="1000">1000</li>
+    </ul>
+</div>
+            
+            <div class="plan-summary" style="padding-top: 5px;">100 Devices and Users</div>
+        </th>
+    </tr>
+</thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="feature-title">Devices included in the plan</span>
+                        <span class="feature-desc">Device is a microcontroller with unique Auth Token (for example single ESP32)</span>
+                    </td>
+                    <td>5</td><td>10</td><td>50</td><td>100-1000</td>
+                </tr>
+                <tr>
+                    <td><span class="feature-title" style="font-weight:normal;">Users included in plan</span></td>
+                    <td>1</td><td>1</td><td>50</td><td>100-1000</td>
+                </tr>
+                <tr>
+                    <td><span class="feature-title" style="font-weight:normal;">Messages monthly</span></td>
+                    <td>100,000</td><td>10,000,000</td><td>Unlimited</td><td>Unlimited</td>
+                </tr>
+                <tr>
+                    <td><span class="feature-title" style="font-weight:normal;">Historical data storage</span></td>
+                    <td>1 week</td><td>1 month</td><td>6 months</td><td>12+ months of historical data storage</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="feature-title">Dashboards</span>
+                        <span class="feature-desc">Real-time overview of multiple devices, including different device types, with data aggregation, historical trends, and control</span>
+                    </td>
+                    <td>1 dashboard per organization</td>
+                    <td>1 dashboard per organization</td>
+                    <td>5 dashboards per organization</td>
+                    <td>5 dashboards per organization</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="feature-title">Automations per organization</span>
+                        <span class="feature-desc">Automation is a scenario where the device automatically performs one or more actions based on a condition</span>
+                    </td>
+                    <td>5</td><td>10</td><td>50</td><td>100</td>
+                </tr>
+                <tr>
+                    <td><span class="feature-title" style="font-weight:normal;">Data converters</span></td>
+                    <td></td>
+                    <td><svg viewBox="0 0 24 24" width="20" height="20" stroke="#111827" stroke-width="1.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></td>
+                    <td><svg viewBox="0 0 24 24" width="20" height="20" stroke="#111827" stroke-width="1.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></td>
+                    <td><svg viewBox="0 0 24 24" width="20" height="20" stroke="#111827" stroke-width="1.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: none;"><span class="feature-title" style="font-weight:normal;">Create and manage sub-organizations</span></td>
+                    <td style="border-bottom: none;"></td>
+                    <td style="border-bottom: none;"><svg viewBox="0 0 24 24" width="20" height="20" stroke="#111827" stroke-width="1.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></td>
+                    <td style="border-bottom: none;"><svg viewBox="0 0 24 24" width="20" height="20" stroke="#111827" stroke-width="1.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></td>
+                    <td style="border-bottom: none;"><svg viewBox="0 0 24 24" width="20" height="20" stroke="#111827" stroke-width="1.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td></td>
+                    <td style="text-align: center;"><a href="#" class="current-plan-link">Your current plan</a></td>
+                    <td><button class="btn-upgrade-now btn-green-grad"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.929 2.5a.5.5 0 0 0-.858 0L9.423 5.127l-5.694.949a.5.5 0 0 0-.256.848l4.414 4.414-2.828 8.485a.5.5 0 0 0 .636.636l8.485-2.828 4.414 4.414a.5.5 0 0 0 .848-.256l.949-5.694 2.627-2.648a.5.5 0 0 0 0-.858l-9.088-9.089zM15 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> Upgrade Now!</button></td>
+                    <td><button class="btn-upgrade-now btn-orange-grad"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.929 2.5a.5.5 0 0 0-.858 0L9.423 5.127l-5.694.949a.5.5 0 0 0-.256.848l4.414 4.414-2.828 8.485a.5.5 0 0 0 .636.636l8.485-2.828 4.414 4.414a.5.5 0 0 0 .848-.256l.949-5.694 2.627-2.648a.5.5 0 0 0 0-.858l-9.088-9.089zM15 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> Upgrade Now!</button></td>
+                    <td><button class="btn-upgrade-now btn-orange-grad"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.929 2.5a.5.5 0 0 0-.858 0L9.423 5.127l-5.694.949a.5.5 0 0 0-.256.848l4.414 4.414-2.828 8.485a.5.5 0 0 0 .636.636l8.485-2.828 4.414 4.414a.5.5 0 0 0 .848-.256l.949-5.694 2.627-2.648a.5.5 0 0 0 0-.858l-9.088-9.089zM15 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> Upgrade Now!</button></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+</html>
